@@ -1,0 +1,213 @@
+/* Configurações Gerais e Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #090a0f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Ponto de luz borrado no fundo (Glow Effect) */
+.bg-glow {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 100%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Card Principal (Glassmorphism) */
+.profile-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 35px 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: border-color 0.3s ease;
+}
+
+.profile-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Container da Foto de Perfil */
+.avatar-container {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #111;
+}
+
+/* Ícone de Status Online */
+.status-badge {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    background-color: #10b981;
+    border: 2px solid #090a0f;
+    border-radius: 50%;
+}
+
+/* Textos */
+.name {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Container de Links */
+.links-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+/* Estilização dos Botões */
+.link-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    text-decoration: none;
+    color: #e4e4e7;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Cores específicas e efeitos dos ícones */
+.link-content i {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.icon-linkedin { color: #0a66c2; }
+.icon-pdf { color: #ff4a4a; }
+.icon-wpp { color: #25d366; }
+
+.arrow {
+    color: #52525b;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+/* Efeito Hover nos Botões */
+.link-item:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+.link-item:hover .link-content i {
+    transform: scale(1.1);
+}
+
+.link-item:hover .arrow {
+    transform: translateX(4px);
+    color: #d4d4d8;
+}
+
+/* Rodapé Técnica (Tech Stack) */
+.tech-stack-container {
+    width: 100%;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.tech-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #52525b;
+    font-weight: 700;
+}
+
+.tech-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 1.3rem;
+    color: #71717a;
+}
+
+.tech-icons i {
+    transition: color 0.3s ease;
+    cursor: help;
+}
+
+.tech-icons i:hover {
+    color: #e4e4e7;
+}
+
+/* Rodapé Geral da Página */
+.footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #3f3f46;
+    letter-spacing: 1px;
+}
